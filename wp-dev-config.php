@@ -22,25 +22,24 @@ define( 'WP_POST_REVISION', false );
 
 // Helper - log information for debugging purposes 
 function l( $data ) {
-    if ( true === WP_DEBUG ) {
-      $log = "\n";
-      $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1);
+  if ( true === WP_DEBUG ) {
+    $log = "\n";
+    $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1);
 
-      $log .= "---INFO---\n";
-      $log .= "> File: " . $trace[0]['file'] . "\n> Line: " . $trace[0]['line'] . "\n";
-      $log .= "---BEGIN---\n\n";
+    $log .= "---INFO---\n";
+    $log .= "> File: " . $trace[0]['file'] . "\n> Line: " . $trace[0]['line'] . "\n";
+    $log .= "---BEGIN---\n\n";
 
-
-        if ( is_null( $data ) ) {
-          $log .= 'NULL';
-        } elseif ( is_array( $data ) || is_object( $data ) ) {
-            $log .= print_r( $data, true );
-        } else {
-            $log .= $data;
-        }
-
-        $log .= "\n\n---END---\n";
-
-        error_log( $log );
+    if ( is_null( $data ) ) {
+      $log .= 'NULL';
+    } elseif ( is_array( $data ) || is_object( $data ) ) {
+      $log .= print_r( $data, true );
+    } else {
+      $log .= $data;
     }
+
+    $log .= "\n\n---END---\n";
+
+    error_log( $log );
+  }
 }
